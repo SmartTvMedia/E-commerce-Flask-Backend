@@ -1,0 +1,18 @@
+
+ADMIN
+─────
+
+POST   /products
+PUT    /products/<id>
+DELETE /products/<id>
+
+POST   /categories
+PUT    /categories/<id>
+DELETE /categories/<id>
+
+GET    /admin/dashboard
+GET    /admin/users
+GET    /admin/orders
+PATCH  /admin/orders/<id>
+DELETE /admin/users/<id>
+PATCH  /admin/users/<id>/role

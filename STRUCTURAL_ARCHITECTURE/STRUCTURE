@@ -1,0 +1,88 @@
+                           E-COMMERCE BACKEND ARCHITECTURE
+
+                                   Client
+                         (Browser / React / Postman)
+                                        │
+                                        ▼
+                                Flask Application
+                                        │
+        ┌───────────────────┬────────────────────┬────────────────────┬──────────────────┐
+        │                   │                    │                    │
+        ▼                   ▼                    ▼                    ▼
+    AUTH ROUTES         PRODUCT ROUTES      ORDER ROUTES        ADMIN ROUTES
+    (auth.py)           (product.py)        (order.py)          (admin.py)
+
+ POST /register      GET  /products      POST /orders      GET  /admin/dashboard
+ POST /login         GET  /products/id   GET  /orders      GET  /admin/users
+ POST /logout        POST /products      GET  /orders/id   GET  /admin/products
+ GET  /profile       PUT  /products/id   DELETE /orders/id GET  /admin/orders
+ PUT  /profile       DELETE/products/id                   PATCH/admin/orders/id
+ PUT/change-password GET/products/search                  DELETE/admin/users/id
+                     GET/products/category/id             PATCH/admin/users/role
+
+        │                   │                    │                    │
+        └───────────────────┴────────────────────┴────────────────────┘
+                                        │
+                                        ▼
+                               JWT Authentication
+                             (Decorator Protection)
+                                        │
+                                        ▼
+                             Marshmallow Schemas
+                                        │
+                                        ▼
+                                  SQLAlchemy Models
+             ┌──────────────────┬──────────────────┬─────────────────┬────────────────┐
+             │                  │                  │                 │
+             ▼                  ▼                  ▼                 ▼
+           User             Product             Order            Category
+             │                  │                  │                 │
+             └──────────────────┴──────────────────┴─────────────────┘
+                                        │
+                                        ▼
+                              SQLite / MySQL Database
+
+
+
+
+ #/////////////////////////////////////////////////////////////////////////////////#
+
+
+
+Visitor
+   │
+   ▼
+View Products
+   │
+   ▼
+Add to Cart (stored temporarily in browser)
+   │
+   ▼
+Click Checkout
+   │
+   ├─────────────── Not Logged In ───────────────┐
+   │                                             │
+   ▼                                             ▼
+Login / Register                           Already Logged In
+   │                                             │
+   ▼                                             ▼
+Receive JWT Token                               │
+   │                                             │
+   └──────────────► Sync Cart to Database ◄──────┘
+                         │
+                         ▼
+                    User's Cart
+                         │
+                         ▼
+                 Payment (e.g. Paystack)
+                         │
+                  Payment Successful
+                         │
+                         ▼
+               Create Order + Order Items
+                         │
+                         ▼
+                    Clear User's Cart
+                         │
+                         ▼
+                    My Orders Page

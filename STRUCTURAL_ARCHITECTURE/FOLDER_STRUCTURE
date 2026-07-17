@@ -1,0 +1,37 @@
+app/
+│
+├── routes/
+│   ├── auth.py
+│   │      POST /register
+│   │      POST /login
+│   │      POST /logout
+│   │      GET  /profile
+│   │      PUT  /profile
+│   │
+│   ├── product.py
+│   │      GET    /products
+│   │      GET    /products/<id>
+│   │      POST   /products
+│   │      PUT    /products/<id>
+│   │      DELETE /products/<id>
+│   │      GET    /products/search
+│   │
+│   ├── order.py
+│   │      POST   /orders
+│   │      GET    /orders
+│   │      GET    /orders/<id>
+│   │      PATCH  /orders/<id>
+│   │
+│   ├── category.py
+│   │      GET    /categories
+│   │      POST   /categories
+│   │      PUT    /categories/<id>
+│   │      DELETE /categories/<id>
+│   │
+│   └── admin.py
+│          GET    /admin/dashboard
+│          GET    /admin/users
+│          GET    /admin/products
+│          GET    /admin/orders
+│          PATCH  /admin/orders/<id>
+│          DELETE /admin/users/<id>

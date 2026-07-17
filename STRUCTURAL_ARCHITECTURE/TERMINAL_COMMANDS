@@ -1,0 +1,5 @@
+python run.py
+flask db init  
+flask db migrate -m "create users, categories and products tables"  
+$env:FLASK_APP="run:create_app"    
+flask db upgrade
