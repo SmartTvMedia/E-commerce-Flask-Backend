@@ -10,10 +10,7 @@ category_bp = Blueprint(
     "category",
     __name__
 )
-@category_bp.route(
-    "/categories",
-    methods=["POST"]
-)
+@category_bp.route("/categories",methods=["POST"])
 @admin_required
 def create_category(current_user):
 

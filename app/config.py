@@ -11,12 +11,15 @@ class Config:
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
+    
+    # PAYSTACK
+    PAYSTACK_SECRET_KEY = config("PAYSTACK_SECRET_KEY")
+    PAYSTACK_PUBLIC_KEY = config("PAYSTACK_PUBLIC_KEY")
 
 
 class DevelopmentConfig(Config):
 
     DEBUG = True
-
 
 
 class ProductionConfig(Config):

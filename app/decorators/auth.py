@@ -66,25 +66,6 @@ def login_required(function):
     return decorated
 
 
-# def admin_required(function):
-
-#     @wraps(function)
-
-#     @login_required
-
-#     def decorated(current_user, *args, **kwargs):
-
-#         if current_user.role != "admin":
-
-#             return jsonify({
-#                 "message": "Admin access only"
-#             }), 403
-
-#         return function(current_user,*args,**kwargs)
-        
-
-
-#     return decorated
 
 def admin_required(function):
 

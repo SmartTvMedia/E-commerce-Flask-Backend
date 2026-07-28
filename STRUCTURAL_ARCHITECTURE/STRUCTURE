@@ -1,88 +1,214 @@
                            E-COMMERCE BACKEND ARCHITECTURE
 
-                                   Client
-                         (Browser / React / Postman)
-                                        │
-                                        ▼
-                                Flask Application
-                                        │
-        ┌───────────────────┬────────────────────┬────────────────────┬──────────────────┐
-        │                   │                    │                    │
-        ▼                   ▼                    ▼                    ▼
-    AUTH ROUTES         PRODUCT ROUTES      ORDER ROUTES        ADMIN ROUTES
-    (auth.py)           (product.py)        (order.py)          (admin.py)
+                                Client
+                    (React / Browser / Postman)
+                                     │
+                                     ▼
+                           Flask REST API Server
+                                     │
+ ┌─────────────────┬───────────────────────────┬─────────────────────┬───────────────────────┐
+ │                 │                           │                     |                       │
+ ▼                 ▼                           ▼                     ▼                       ▼
+AUTH            PROFILE                    CATEGORY                PRODUCT                 WISHLIST
+(auth.py)     (profile.py)               (category.py)           (product.py)            (wishlist.py)
 
- POST /register      GET  /products      POST /orders      GET  /admin/dashboard
- POST /login         GET  /products/id   GET  /orders      GET  /admin/users
- POST /logout        POST /products      GET  /orders/id   GET  /admin/products
- GET  /profile       PUT  /products/id   DELETE /orders/id GET  /admin/orders
- PUT  /profile       DELETE/products/id                   PATCH/admin/orders/id
- PUT/change-password GET/products/search                  DELETE/admin/users/id
-                     GET/products/category/id             PATCH/admin/users/role
+POST/register   GET/profile              POST/category            GET/products            GET/wishlist
+POST/login      PUT/profile              GET/categories           GET/product/id          POST/wishlist
+POST/logout     PUT/change-password    PUT/category/id            POST/product            DELETE/wishlist/id
+                DELETE/profile       DELETE/category/id           PUT/product/id
+                                                                  DELETE/product/id
+                                                                  GET/category/products
+                                                                  GET/search
+                                                                  GET/latest-products
 
-        │                   │                    │                    │
-        └───────────────────┴────────────────────┴────────────────────┘
-                                        │
-                                        ▼
-                               JWT Authentication
-                             (Decorator Protection)
-                                        │
-                                        ▼
-                             Marshmallow Schemas
-                                        │
-                                        ▼
-                                  SQLAlchemy Models
-             ┌──────────────────┬──────────────────┬─────────────────┬────────────────┐
-             │                  │                  │                 │
-             ▼                  ▼                  ▼                 ▼
-           User             Product             Order            Category
-             │                  │                  │                 │
-             └──────────────────┴──────────────────┴─────────────────┘
-                                        │
-                                        ▼
-                              SQLite / MySQL Database
+ │                       │                        │                    │
+ └───────────────────────┴────────────────────────┴────────────────────┴──────────────────────┘
+                                                      │
+                                                      ▼
+                                          CART & SHIPPING MODULE
+                                                      │
+                              ┌───────────────────┴───────────────────┐
+                              │                                       │
+                              ▼                                       ▼
+                              CART ROUTES                         SHIPPING ROUTES
+                              (cart.py)                            (shipping.py)
+
+                              GET/cart                              POST/shipping
+                              POST/cart                             GET/shipping
+                              PATCH/cart/id                         PUT/shipping
+                              DELETE/cart/id                        DELETE/shipping
+                              DELETE/cart/clear
+
+                                                      │
+                                                      ▼
+                                          PAYMENT & ORDER MODULE
+                                                      │
+                        ┌──────────────────────────┴─────────────────────────┐
+                        │                                                    │
+                        ▼                                                    ▼
+                        PAYMENT ROUTES                                     ORDER ROUTES
+                        (payment.py)                                        (order.py)
+
+                  POST/payments/initialize                          GET/orders
+                  GET/payments/verify/<reference>                   GET/orders/id
+                                                                  GET/admin/orders
+                                                                  PATCH/admin/orders/id
+
+                                                      │
+                                                      ▼
+                                          JWT Authentication
+                                          (login_required)
+                                          (admin_required)
+                                                      │
+                                                      ▼
+                                          SQLAlchemy ORM Models
+
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+                                                      DATABASE MODEL 
+
+
+                                                      User
+                                                      │
+                                                      ├── Wishlist
+                                                      ├── Cart
+                                                      ├── Shipping
+                                                      ├── Payment
+                                                      └── Order
+                                                            │
+                                                            └── OrderItem
+                                                                  │
+                                                                  └── Product
+                                                                        │
+                                                                        └── Category
 
 
 
 
- #/////////////////////////////////////////////////////////////////////////////////#
 
 
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+                                                             PAYMENT FLOW 
+
+
+
+                                                                  Customer                                                                    
+                                                                  │
+                                                                  ▼
+                                                                  Login
+                                                                  │
+                                                                  ▼
+                                                                  Browse Products
+                                                                  │
+                                                                  ▼
+                                                                  Add to Wishlist (optional)
+                                                                  │
+                                                                  ▼
+                                                                  Add to Cart
+                                                                  │
+                                                                  ▼
+                                                                  Add Shipping Address
+                                                                  │
+                                                                  ▼
+                                                                  Initialize Paystack Payment
+                                                                  │
+                                                                  ▼
+                                                                  Paystack Checkout
+                                                                  │
+                                                                  ▼
+                                                                  Verify Payment
+                                                                  │
+                                                                  ▼
+                                                                  Create Order
+                                                                  │
+                                                                  ▼
+                                                                  Save Shipping Snapshot
+                                                                  │
+                                                                  ▼
+                                                                  Reduce Product Stock
+                                                                  │
+                                                                  ▼
+                                                                  Clear Cart
+                                                                  │
+                                                                  ▼
+                                                                  View Orders
+                                                                  
+  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+
+
+                                                EXTERNAL SERVICES 
+
+                                                Client
+                                                │
+                                                ▼
+                                                Flask API
+                                                │
+                                                ├──────── JWT Authentication
+                                                │
+                                                ├──────── SQLAlchemy ORM
+                                                │
+                                                ├──────── SQLite Database
+                                                │
+                                                ├──────── Paystack Payment Gateway
+                                                │
+                                                └──────── File Uploads (Profile Images)
 
 Visitor
-   │
-   ▼
-View Products
-   │
-   ▼
-Add to Cart (stored temporarily in browser)
-   │
-   ▼
-Click Checkout
-   │
-   ├─────────────── Not Logged In ───────────────┐
-   │                                             │
-   ▼                                             ▼
-Login / Register                           Already Logged In
-   │                                             │
-   ▼                                             ▼
-Receive JWT Token                               │
-   │                                             │
-   └──────────────► Sync Cart to Database ◄──────┘
-                         │
-                         ▼
-                    User's Cart
-                         │
-                         ▼
-                 Payment (e.g. Paystack)
-                         │
-                  Payment Successful
-                         │
-                         ▼
-               Create Order + Order Items
-                         │
-                         ▼
-                    Clear User's Cart
-                         │
-                         ▼
-                    My Orders Page
+
+↓
+
+Browse Products
+
+↓
+
+Add to Cart
+
+↓
+
+Stored in Browser
+
+↓
+
+Refresh Page
+
+↓
+
+Still there
+
+↓
+
+Checkout
+
+↓
+
+Login/Register
+
+↓
+
+Frontend uploads Local Storage Cart
+
+↓
+
+Backend Cart
+
+
+↓
+
+Add Shipping Address
+
+
+↓
+
+Create Order
+
+↓
+
+Payment

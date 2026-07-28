@@ -1,1 +1,22 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
 .env
+
+# Database
+instance/
+*.db
+
+# Flask uploads (optional)
+app/uploads/
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -6,6 +6,13 @@ from app.routes.user import auth_bp
 from app.routes.product import product_bp
 from app.routes.admin import admin_bp
 from app.routes.category import category_bp
+from app.routes.order import order_bp
+from app.routes.cart import cart_bp
+from app.routes.review import review_bp
+from app.routes.wishlist import wishlist_bp
+from app.routes.profile import profile_bp
+from app.routes.payment import payment_bp
+from app.routes.shipping import shipping_bp
 from app.models import *
 
 
@@ -22,5 +29,11 @@ def create_app():
     app.register_blueprint(admin_bp)
     app.register_blueprint(product_bp)
     app.register_blueprint(category_bp)
-
+    app.register_blueprint(cart_bp)
+    app.register_blueprint(order_bp)
+    app.register_blueprint(review_bp)
+    app.register_blueprint(wishlist_bp)
+    app.register_blueprint(profile_bp)
+    app.register_blueprint(payment_bp)
+    app.register_blueprint(shipping_bp)
     return app

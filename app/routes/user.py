@@ -67,13 +67,13 @@ def login():
     if not user or not check_password_hash(user.password, password):
         return jsonify({"error": "Invalid email or password"}), 401
     
-    # Login successful — generate the wristband (token)
+   
     token = jwt.encode(
         {
             "user_id": user.id,
             "exp": datetime.utcnow() + timedelta(hours=1)
         },
-       Config.SECRET_KEY,  # Use a secure secret key in production
+       Config.SECRET_KEY,
         algorithm="HS256"
     )
 
