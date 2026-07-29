@@ -64,8 +64,10 @@ def initialize_payment(current_user):
         "Authorization": f"Bearer {Config.PAYSTACK_SECRET_KEY}",
         "Content-Type": "application/json"
     }
-
+    
+         
     payload = {
+        
         "email": current_user.email,
         "amount": amount,
         "reference": reference
