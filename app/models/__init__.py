@@ -7,4 +7,5 @@ from app.models.order_item import OrderItem
 from app.models.review import Review
 from app.models.wishlist import Wishlist
 from app.models.payment import Payment
-from app.models.shipping import Shipping   
+from app.models.shipping import Shipping
+from app.models.otp import OTP

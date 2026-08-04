@@ -1,5 +1,6 @@
 from app.extension import db
 import uuid
+from datetime import datetime
 
 
 class User(db.Model):
@@ -38,15 +39,17 @@ class User(db.Model):
         nullable=False
     )
 
+    # NEW
+    is_verified = db.Column(
+        db.Boolean,
+        default=False
+    )
+
     role = db.Column(
         db.String(20),
         nullable=False,
         default="user"
     )
-
-
-    # CUSTOMER PROFILE
- 
 
     phone_number = db.Column(
         db.String(20),
@@ -76,5 +79,17 @@ class User(db.Model):
 
     profile_image = db.Column(
         db.String(300),
+        nullable=True
+    )
+
+    # NEW
+    reset_token = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    # NEW
+    reset_token_expires = db.Column(
+        db.DateTime,
         nullable=True
     )

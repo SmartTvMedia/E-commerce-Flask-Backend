@@ -1,8 +1,8 @@
 """Initial e-commerce database
 
-Revision ID: 7e1075f3f048
+Revision ID: de875385b1e8
 Revises: 
-Create Date: 2026-07-28 02:36:41.637113
+Create Date: 2026-08-05 02:28:51.504915
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '7e1075f3f048'
+revision = 'de875385b1e8'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -32,6 +32,7 @@ def upgrade():
     sa.Column('username', sa.String(length=80), nullable=False),
     sa.Column('email', sa.String(length=120), nullable=False),
     sa.Column('password', sa.String(length=255), nullable=False),
+    sa.Column('is_verified', sa.Boolean(), nullable=True),
     sa.Column('role', sa.String(length=20), nullable=False),
     sa.Column('phone_number', sa.String(length=20), nullable=True),
     sa.Column('address', sa.String(length=255), nullable=True),
@@ -39,6 +40,8 @@ def upgrade():
     sa.Column('state', sa.String(length=100), nullable=True),
     sa.Column('country', sa.String(length=100), nullable=True),
     sa.Column('profile_image', sa.String(length=300), nullable=True),
+    sa.Column('reset_token', sa.String(length=255), nullable=True),
+    sa.Column('reset_token_expires', sa.DateTime(), nullable=True),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('email'),
     sa.UniqueConstraint('username')
@@ -58,6 +61,17 @@ def upgrade():
     sa.Column('shipping_postal_code', sa.String(length=20), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=True),
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], name='fk_orders_user'),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('otps',
+    sa.Column('id', sa.String(length=36), nullable=False),
+    sa.Column('user_id', sa.String(length=36), nullable=False),
+    sa.Column('otp', sa.String(length=6), nullable=False),
+    sa.Column('purpose', sa.String(length=30), nullable=False),
+    sa.Column('expires_at', sa.DateTime(), nullable=False),
+    sa.Column('is_used', sa.Boolean(), nullable=True),
+    sa.Column('created_at', sa.DateTime(), nullable=True),
+    sa.ForeignKeyConstraint(['user_id'], ['users.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('payments',
@@ -150,6 +164,7 @@ def downgrade():
     op.drop_table('shipping_addresses')
     op.drop_table('products')
     op.drop_table('payments')
+    op.drop_table('otps')
     op.drop_table('orders')
     op.drop_table('users')
     op.drop_table('categories')

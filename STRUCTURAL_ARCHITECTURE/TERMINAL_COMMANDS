@@ -4,3 +4,6 @@ flask db migrate -m "Initial e-commerce database"
 $env:FLASK_APP="run:create_app"    
 flask db upgrade
 
+
+
+flask --app run.py db stamp head

@@ -1,5 +1,5 @@
 from flask import Flask
-from app.extension import db,migrate
+from app.extension import db,migrate,mail
 from app.config import DevelopmentConfig
 from flask_cors import CORS
 from app.routes.user import auth_bp
@@ -22,6 +22,7 @@ def create_app():
     app.config.from_object(DevelopmentConfig)
     db.init_app(app)
     migrate.init_app(app,db)
+    mail.init_app(app)
     CORS(app)
 
 
