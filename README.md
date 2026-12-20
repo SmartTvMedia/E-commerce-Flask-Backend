@@ -288,5 +288,8 @@ University of Ibadan
 ---
 
 ## License
+## License & Rights
 
-This project was developed for educational purposes.
+Copyright © 2026 SmarttvMedia. All rights reserved.
+
+This codebase and its documentation are proprietary and confidential. Unauthorized copying, modification, distribution, or use of any part of this repository, in whole or in part, is strictly prohibited without prior written permission from the owner.
